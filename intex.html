@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini App Divertida PRO</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+            color: white;
+            transition: background 0.5s;
+        }
+
+        .contenedor {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: #ff4b5c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% {transform: translateX(0);}
+            25% {transform: translateX(-5px);}
+            50% {transform: translateX(5px);}
+            75% {transform: translateX(-5px);}
+            100% {transform: translateX(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>😂 App Preguntona PRO 😂</h2>
+
+    <div class="contenedor">
+        <input type="text" id="pregunta" placeholder="Escribe tu pregunta... 🤔">
+
+        <br>
+
+        <button id="btnPreguntar">Preguntar 😏</button>
+        <button id="btnRandom">Random 🎲</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <audio id="sonido" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+
+    <script>
+        const input = document.getElementById("pregunta");
+        const resultado = document.getElementById("resultado");
+        const sonido = document.getElementById("sonido");
+
+        const respuestas = [
+            "Sí 👍",
+            "No 😂",
+            "Tal vez 🤔",
+            "Ni tú te crees eso 🤨",
+            "Pregúntale a tu crush 😏",
+            "Eso suena ilegal 😳",
+            "Mejor no... confía 😬",
+            "JAJAJA no 😂",
+            "Solo si invitas comida 🍔",
+            "Hoy no, joven 😆"
+        ];
+
+        function cambiarColor() {
+            const colores = [
+                "linear-gradient(135deg, #667eea, #764ba2)",
+                "linear-gradient(135deg, #ff9a9e, #fad0c4)",
+                "linear-gradient(135deg, #43cea2, #185a9d)",
+                "linear-gradient(135deg, #f7971e, #ffd200)"
+            ];
+            document.body.style.background = colores[Math.floor(Math.random() * colores.length)];
+        }
+
+        function efecto() {
+            resultado.classList.add("shake");
+            setTimeout(() => resultado.classList.remove("shake"), 300);
+        }
+
+        function responder() {
+            let texto = input.value.toLowerCase();
+            let respuesta = "";
+
+            if (texto === "") {
+                respuesta = "Escribe algo primero 😂";
+            } else if (texto.includes("amor")) {
+                respuesta = "El amor... complicado como tu WiFi 😅";
+            } else if (texto.includes("dinero")) {
+                respuesta = "Dinero? Estamos igual 😭💸";
+            } else if (texto.includes("crush")) {
+                respuesta = "Te ignora... pero con cariño 😬";
+            } else {
+                respuesta = respuestas[Math.floor(Math.random() * respuestas.length)];
+            }
+
+            resultado.innerText = respuesta;
+
+            sonido.play();
+            cambiarColor();
+            efecto();
+        }
+
+        function randomRespuesta() {
+            resultado.innerText = respuestas[Math.floor(Math.random() * respuestas.length)];
+            sonido.play();
+            cambiarColor();
+            efecto();
+        }
+
+        // EVENTOS JS
+        document.getElementById("btnPreguntar").addEventListener("click", responder);
+        document.getElementById("btnRandom").addEventListener("click", randomRespuesta);
+
+        // ENTER para preguntar
+        input.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                responder();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
